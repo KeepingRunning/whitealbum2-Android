@@ -75,7 +75,9 @@ std::optional<CommandResult> SceneVoices::dispatch(Command& command){
     // Existing 0x454db0/0x454de0 reorder the public VV/VX arguments before
     // calling 0x40eda0; channel and line are not in their first argument slots.
     case 138:count(5);play(v(3),v(0),-1,v(4),v(1),v(2));return CommandResult{true,false,Value{}};
-    case 139:count(6);play(v(5),v(0),v(1),v(4),v(3),v(2));return CommandResult{true,false,Value{}};
+    // VX(speaker, line, chapter, volume, mode, channel). A chapter of -1
+    // uses the chapter selected by VI, as in the original SC handler 0x456bb0.
+    case 139:count(6);play(v(5),v(0),v(2),v(1),v(3),v(4));return CommandResult{true,false,Value{}};
     case 140:{count(2);const auto& item=checked(v(0));const bool interrupted=v(1)!=0 && ((skip_ && skip_()) || (advance_ && advance_()));
         return CommandResult{!item.voice || interrupted,true,Value{}};}
     // VS(fade, channel), matching the actual 0x454e40 stack order.

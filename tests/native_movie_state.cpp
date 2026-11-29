@@ -38,7 +38,7 @@ int main(int argc,char** argv){try{
     script.call(176,{s::Value(0),s::Value(std::string("atlas.tga")),s::Value(24),s::Value(1),s::Value(std::string()),s::Value(256),s::Value(std::string("grp")),s::Value(1)});
     script.call(133,{s::Value(std::string()),s::Value(7),s::Value(1)});script.call(158,{s::Value(31),s::Value(0),s::Value(0),s::Value(255)});
     script.call(164,{s::Value(10),s::Value(255)});script.call(165,{s::Value(3),s::Value(11),s::Value(0),s::Value(1),s::Value(220),s::Value(0)});script.call(165,{s::Value(7),s::Value(12),s::Value(0),s::Value(1),s::Value(220),s::Value(1)});
-    script.call(138,{s::Value(1),s::Value(255),s::Value(1),s::Value(0),s::Value(7)});script.call(139,{s::Value(2),s::Value(1001),s::Value(1),s::Value(200),s::Value(8),s::Value(1)});
+    script.call(138,{s::Value(1),s::Value(255),s::Value(1),s::Value(0),s::Value(7)});script.call(139,{s::Value(2),s::Value(8),s::Value(1001),s::Value(200),s::Value(1),s::Value(1)});
     script.call(194,{s::Value(80),s::Value(0),s::Value(0)});script.call(193,{s::Value(std::string("mv12")),s::Value(201)});script.call(194,{s::Value(1000),s::Value(0),s::Value(0)});script.finish();
     banks["ck-gal.pak"]=bank({{"Global.vrb",text("3,FLG_00,0\r\n")},{"LFScriptFunc.fnc",functions(0,200)},{"LFScriptFuncEx.fnc",functions(200,239)},{"1001.bnr",script.code},{"1001.txt",text(script.strings)}});
     const r::BankOpener open=[&](auto name)->std::shared_ptr<r::Source>{const auto found=banks.find(std::string(name));return found==banks.end()?nullptr:found->second;};

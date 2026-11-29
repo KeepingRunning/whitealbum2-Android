@@ -53,7 +53,7 @@ int main(int argc,char** argv){try{
     std::vector<std::shared_ptr<State>> made;bool skip{};unsigned issued{};
     const auto factory=[&](const s::SpokenLine& line){auto state=std::make_shared<State>();state->line=line;made.push_back(state);return std::make_unique<Voice>(state);};
     s::SceneVoices voice(factory,[]{return 1001;},[]{return 0;},{},[&]{return skip;},{},{{},{},[&](auto,const auto&,auto){++issued;}});
-    const auto play=[&](int speaker,int loop=1){std::array<s::Value,6> args{s::Value(speaker),s::Value(1001),s::Value(loop),s::Value(255),s::Value(1),s::Value(0)};s::Command command{139,args};voice.dispatch(command);};
+    const auto play=[&](int speaker,int loop=1){std::array<s::Value,6> args{s::Value(speaker),s::Value(1),s::Value(1001),s::Value(255),s::Value(loop),s::Value(0)};s::Command command{139,args};voice.dispatch(command);};
     play(2);auto old=made.back();CHECK(voice.active()==1 && old->gain==255 && issued==1);++cases;
     std::array<bool,10> switches;switches.fill(true);switches[1]=false;voice.character_switches(switches);const auto count=made.size();play(2);CHECK(made.size()==count && !old->stops && voice.active()==1 && issued==2);++cases;
     skip=true;play(1,0);CHECK(made.size()==count && !old->stops);skip=false;++cases;
