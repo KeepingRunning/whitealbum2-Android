@@ -103,3 +103,7 @@
 /port/static_blocks*.inc
 /port/legacy_vorbis_kernels.cpp
 /port/*.S
+
+# ShinkiEMU external-core integration, sources and notices only.
+!/shinki/
+!/MODIFICATIONS.md
