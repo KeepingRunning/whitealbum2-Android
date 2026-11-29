@@ -11,7 +11,8 @@ The Android shared library uses AAudio so it can be loaded without SDLActivity.
 Two engine fixes accompany the adapter. The VX voice command now distinguishes
 the chapter and line operands, and archive lookup accepts the case used by the
 original files on a case-sensitive filesystem. The regression fixtures are
-synthetic. The game installation is provided by the player.
+synthetic. The Vorbis decoder includes the standard string header for MSVC.
+The game installation is provided by the player.
 
 The ABI header is from Project-Shinkirou/ShinkiEMU at
 `1114b4ccf772557637dc6545d153356b31c0f1c4`, with its MIT and Apache-2.0
