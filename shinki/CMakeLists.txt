@@ -37,6 +37,8 @@ add_library(leaf_core SHARED adapter.cpp "${UPSTREAM}/platform/sdl_presentation.
     "${UPSTREAM}/platform/sdl_application.cpp")
 if(ANDROID)
     target_sources(leaf_core PRIVATE android_audio.cpp)
+    # The Android vcpkg triplet provides static FFmpeg with MediaCodec and zlib.
+    target_link_libraries(leaf_codecs INTERFACE mediandk android log z)
     target_link_libraries(leaf_core PRIVATE aaudio)
     target_link_options(leaf_core PRIVATE -Wl,-z,max-page-size=16384)
 else()
